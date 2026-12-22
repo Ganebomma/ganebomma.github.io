@@ -84,6 +84,27 @@ h2 .grad{background:linear-gradient(92deg,#a78bfa,#f472b6);-webkit-background-cl
 .contact h2{margin-top:0}.contact p{color:#d9d9ef;margin-bottom:26px}
 footer{padding:34px 0 44px;color:#8a8ab0;text-align:center;font-size:13.5px}footer a{color:#c4b5fd;text-decoration:none}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+/* premium mock app UI inside iPhone */
+.mock{position:absolute;inset:0;padding:13% 8% 9%;display:flex;flex-direction:column;gap:4.5%;background:linear-gradient(170deg,var(--m1),var(--m2));font-size:11px}
+.mock .mhead{display:flex;justify-content:space-between;align-items:center}
+.mock .mtitle{font-family:'Space Grotesk';font-weight:700;font-size:16px;line-height:1.1}
+.mock .msub{color:rgba(255,255,255,.75);font-size:9.5px;margin-top:2px}
+.mock .avatar{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.25);border:1.5px solid rgba(255,255,255,.6);display:grid;place-items:center;font-weight:700;font-size:12px}
+.mock .search{background:rgba(255,255,255,.92);color:#666;border-radius:999px;padding:7px 12px;font-size:9.5px}
+.mock .hero-card{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);border-radius:16px;padding:12px}
+.mock .hero-card b{font-size:15px;display:block}.mock .hero-card span{color:rgba(255,255,255,.85);font-size:9.5px}
+.mock .pillbtn{display:inline-block;margin-top:8px;background:#fff;color:#111;border-radius:999px;padding:4px 11px;font-weight:700;font-size:9.5px}
+.mock .row{display:flex;gap:8px}
+.mock .tile{flex:1;background:rgba(255,255,255,.94);color:#1a1a2e;border-radius:14px;padding:9px}
+.mock .tile .thumb{height:42px;border-radius:10px;margin-bottom:6px;background:linear-gradient(135deg,var(--m1),var(--m2));display:grid;place-items:center;font-size:19px}
+.mock .tile b{font-size:10px;display:block;line-height:1.25}.mock .tile span{color:#777;font-size:8.5px}
+.mock .listitem{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.94);color:#1a1a2e;border-radius:13px;padding:8px 10px}
+.mock .listitem .ic2{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--m1),var(--m2));display:grid;place-items:center;font-size:14px;flex:none}
+.mock .listitem b{font-size:10px;display:block}.mock .listitem span{color:#777;font-size:8.5px}
+.mock .listitem .amt{margin-left:auto;font-weight:700;font-size:10.5px;color:var(--m2)}
+.mock .mnav{margin-top:auto;display:flex;justify-content:space-around;background:rgba(10,10,25,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 4px;font-size:13px}
+.mock .mnav .on{background:#fff;border-radius:999px;padding:1px 9px}
+.prod-tag{display:inline-block;background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff;border-radius:999px;padding:3px 11px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;position:relative}
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:48px}.stage{min-height:0}nav .links a:not(.btn){display:none}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
@@ -120,6 +141,13 @@ footer{padding:34px 0 44px;color:#8a8ab0;text-align:center;font-size:13.5px}foot
 <h2>The <span class="grad">Corny App Series</span></h2>
 <p class="sub">Five premium Flutter apps built recently — animated floating bottom navigation, dark/light mode, multi-language localization, Firebase backend with Auth, Firestore, Cloud Functions, Storage &amp; FCM, and rich dummy data.</p>
 <div class="grid" id="projectGrid"></div>
+</section>
+
+<section id="more-projects" class="reveal">
+<div class="kicker">Production &amp; Product Work</div>
+<h2>More <span class="grad">Projects</span></h2>
+<p class="sub">Client production apps and my own products — food delivery, e-commerce, ride booking, booth booking, France SME invoicing and a global furniture-disposal MVP.</p>
+<div class="grid" id="moreGrid"></div>
 </section>
 
 <section id="skills" class="reveal">
@@ -163,6 +191,26 @@ document.getElementById('projectGrid').innerHTML=projects.map(p=>`
 <article class="card" style="--glow:${p[2]}66">
 <div class="iphone"><div class="screen"><img loading="lazy" src="${p[1]}" alt="${p[0]} app screenshot on iPhone"><div class="island"></div><div class="glass"></div><div class="homebar"></div></div></div>
 <h3>${p[0]}</h3><p>${p[3]}</p>${p[4].map(c=>`<span class="chip">${c}</span>`).join('')}
+</article>`).join('');
+const more=[
+{name:"Foodies",tag:"Production App",m1:"#f97316",m2:"#dc2626",icon:"🍔",sub:"Food delivery",hero:"Order your favourites",heroSub:"Fast delivery · Live tracking",search:"Search pizza, burger, biryani…",tiles:[["🍕","Pizza Hub","★ 4.8 · 25 min"],["🍔","Burger Barn","★ 4.7 · 20 min"]],list:[["🛵","Order on the way","Arriving in 12 min","₹349"],["🎟️","50% OFF applied","Code: FOODIES50","-₹175"]],desc:"Food delivery app — restaurant discovery, cart, online payments, live order tracking and offers.",chips:["Flutter","Firebase","Payments","Maps"]},
+{name:"E-Mart",tag:"Production App",m1:"#0891b2",m2:"#2563eb",icon:"🛒",sub:"E-commerce store",hero:"Mega Sale is Live",heroSub:"Up to 70% off · Free delivery",search:"Search phones, fashion, grocery…",tiles:[["📱","Smartphones","From ₹9,999"],["👟","Footwear","From ₹799"]],list:[["📦","Order delivered","2 items · Yesterday","₹1,499"],["❤️","Wishlist","5 items saved","View"]],desc:"E-commerce app — catalogue, search & filters, cart, checkout, order tracking and wishlist.",chips:["Flutter","REST APIs","Payments","FCM"]},
+{name:"Go-Ride",tag:"Production App",m1:"#7c3aed",m2:"#4f46e5",icon:"🚖",sub:"Ride booking",hero:"Where to today?",heroSub:"Cab · Auto · Bike rides",search:"Enter pickup location…",tiles:[["🚕","Cab","₹149 onwards"],["🛺","Auto","₹49 onwards"]],list:[["📍","Driver arriving","2 min away · GJ-05","OTP 4821"],["💳","Go-Ride Wallet","Balance available","₹520"]],desc:"Ride-booking app — live map, fare estimate, driver matching, OTP ride start and wallet payments.",chips:["Flutter","Google Maps","Firebase","Payments"]},
+{name:"Book Your Booth",tag:"Production App",m1:"#db2777",m2:"#9333ea",icon:"🎪",sub:"Booth booking",hero:"Book your booth",heroSub:"Exhibitions · Events · Fairs",search:"Search events & venues…",tiles:[["🏢","Expo 2026","120 booths"],["🎡","Trade Fair","80 booths"]],list:[["✅","Booth A-14 booked","Hall 2 · Premium","₹25,000"],["🧾","Invoice ready","GST invoice PDF","Download"]],desc:"Production booth-booking app — event listings, booth selection, booking, payments and invoices.",chips:["Flutter","Firebase","Payments","Admin Panel"]},
+{name:"SimpliFacture",tag:"My Product · France",m1:"#059669",m2:"#0f766e",icon:"🧾",sub:"SME invoicing · France",hero:"Factures simplifiées",heroSub:"Devis · Factures · TVA",search:"Rechercher un client…",tiles:[["📄","Nouvelle facture","En 1 minute"],["👥","Clients","48 clients"]],list:[["✅","Facture #2026-084","Payée · Client Lyon","€1,240"],["⏳","Facture #2026-085","En attente","€860"]],desc:"My own France-first SME invoice app + admin panel — quotes, invoices, VAT, payment tracking, Factur-X roadmap.",chips:["Flutter","Firebase","Admin Panel","France SME"]},
+{name:"MoveOut Global",tag:"My Product · MVP",m1:"#d97706",m2:"#b45309",icon:"🛋️",sub:"Furniture disposal",hero:"Move out, stress-free",heroSub:"Sell · Donate · Dispose",search:"Search sofa, bed, table…",tiles:[["🛋️","Sofa set","Good condition"],["🛏️","Queen bed","Like new"]],list:[["🚚","Pickup scheduled","Tomorrow · 10 AM","Confirmed"],["♻️","Donated items","3 items this month","Impact"]],desc:"Global move-out MVP — list furniture, sell or donate, schedule pickup and track disposal.",chips:["Flutter","Firebase","MVP","Global"]}];
+document.getElementById('moreGrid').innerHTML=more.map(p=>`
+<article class="card" style="--glow:${p.m2}66">
+<div class="iphone"><div class="screen"><div class="mock" style="--m1:${p.m1};--m2:${p.m2}">
+<div class="mhead"><div><div class="mtitle">${p.icon} ${p.name}</div><div class="msub">${p.sub}</div></div><div class="avatar">G</div></div>
+<div class="search">🔍 ${p.search}</div>
+<div class="hero-card"><b>${p.hero}</b><span>${p.heroSub}</span><br><span class="pillbtn">Explore →</span></div>
+<div class="row">${p.tiles.map(t=>`<div class="tile"><div class="thumb">${t[0]}</div><b>${t[1]}</b><span>${t[2]}</span></div>`).join('')}</div>
+${p.list.map(l=>`<div class="listitem"><div class="ic2">${l[0]}</div><div><b>${l[1]}</b><span>${l[2]}</span></div><div class="amt">${l[3]}</div></div>`).join('')}
+<div class="mnav"><span class="on">⌂</span><span>🔍</span><span>🛒</span><span>👤</span></div>
+</div><div class="island"></div><div class="glass"></div><div class="homebar"></div></div></div>
+<span class="prod-tag">${p.tag}</span>
+<h3>${p.name}</h3><p>${p.desc}</p>${p.chips.map(c=>`<span class="chip">${c}</span>`).join('')}
 </article>`).join('');
 const words=["FLUTTER","FIREBASE","DART","PAYMENTS","CI/CD","REST APIs","FCM","CLEAN ARCHITECTURE","APP SECURITY","LOCALIZATION"];
 const seq=words.map(w=>`<span>${w}</span><i>✦</i>`).join('');
